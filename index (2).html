@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Picantè — Taste the Spice of Hyderabad</title>
+<meta name="description" content="Cafe Picantè brings a fusion of continental and desi flavors to Hyderabad, Sindh. Sizzling steaks, burgers, pasta, hotpot and desserts in a cozy café setting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --char:#1c1410;
+  --char-deep:#130d0a;
+  --cream:#f3e8d8;
+  --cream-dim:#cdbfa9;
+  --chili:#c8492f;
+  --chili-bright:#e85f3c;
+  --herb:#7c8c5c;
+  --turmeric:#d9a743;
+  --line: rgba(243,232,216,0.14);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--char);
+  color:var(--cream);
+  font-family:'Work Sans', sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+}
+
+h1,h2,h3,h4{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  letter-spacing:-0.01em;
+  color:var(--cream);
+}
+
+a{color:inherit; text-decoration:none;}
+
+::selection{background:var(--chili); color:var(--cream);}
+
+:focus-visible{
+  outline:2px solid var(--turmeric);
+  outline-offset:3px;
+}
+
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 28px;
+}
+
+/* ============ TEXTURE ============ */
+.grain{
+  position:fixed; inset:0; pointer-events:none; z-index:999;
+  opacity:0.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ NAV ============ */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  background:rgba(28,20,16,0.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transition:transform 0.4s ease;
+}
+.nav-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 28px;
+  max-width:1180px; margin:0 auto;
+}
+.logo{
+  font-family:'Fraunces', serif;
+  font-weight:700;
+  font-size:1.35rem;
+  display:flex; align-items:center; gap:8px;
+}
+.logo .accent{color:var(--chili-bright); font-style:italic;}
+nav ul{
+  display:flex; gap:32px; list-style:none;
+}
+nav a{
+  font-size:0.88rem;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--cream-dim);
+  position:relative;
+  padding-bottom:4px;
+  transition:color 0.25s ease;
+}
+nav a:hover{color:var(--cream);}
+nav a::after{
+  content:'';
+  position:absolute; left:0; bottom:0; height:1px; width:0;
+  background:var(--chili-bright);
+  transition:width 0.3s ease;
+}
+nav a:hover::after{width:100%;}
+.nav-cta{
+  background:var(--chili);
+  color:var(--cream) !important;
+  padding:10px 20px;
+  border-radius:3px;
+  font-size:0.85rem;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  font-weight:500;
+  white-space:nowrap;
+  transition:background 0.25s ease;
+}
+.nav-cta:hover{background:var(--chili-bright);}
+.menu-toggle{
+  display:none;
+  flex-direction:column; gap:5px;
+  background:none; border:none; cursor:pointer; padding:8px;
+}
+.menu-toggle span{width:24px; height:2px; background:var(--cream);}
+
+/* ============ HERO ============ */
+.hero{
+  min-height:100vh;
+  display:flex; align-items:center;
+  position:relative;
+  padding-top:90px;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(200,73,47,0.18), transparent 60%),
+    linear-gradient(180deg, var(--char) 0%, var(--char-deep) 100%);
+  overflow:hidden;
+}
+.scorch{
+  position:absolute;
+  pointer-events:none;
+  opacity:0.5;
+}
+.scorch.s1{ width:520px; top:-120px; right:-140px; }
+.scorch.s2{ width:340px; bottom:-80px; left:-100px; opacity:0.3;}
+
+.hero-inner{
+  position:relative; z-index:2;
+  width:100%;
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:48px;
+  align-items:center;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:'Space Mono', monospace;
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  color:var(--turmeric);
+  margin-bottom:22px;
+}
+.eyebrow::before{
+  content:''; width:28px; height:1px; background:var(--turmeric);
+}
+.hero h1{
+  font-size:clamp(3rem, 6.2vw, 5.6rem);
+  line-height:0.96;
+  margin-bottom:24px;
+}
+.hero h1 em{
+  font-style:italic;
+  font-weight:500;
+  color:var(--chili-bright);
+}
+.hero p.lede{
+  font-size:1.15rem;
+  color:var(--cream-dim);
+  max-width:480px;
+  margin-bottom:34px;
+}
+.hero-ctas{
+  display:flex; gap:16px; flex-wrap:wrap;
+  margin-bottom:42px;
+}
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:15px 28px;
+  border-radius:3px;
+  font-size:0.92rem;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  font-weight:500;
+  transition:all 0.25s ease;
+  border:1px solid transparent;
+  cursor:pointer;
+}
+.btn-primary{
+  background:var(--chili);
+  color:var(--cream);
+}
+.btn-primary:hover{background:var(--chili-bright); transform:translateY(-2px);}
+.btn-ghost{
+  border-color:var(--line);
+  color:var(--cream);
+}
+.btn-ghost:hover{border-color:var(--cream-dim); background:rgba(243,232,216,0.05);}
+
+.hero-stats{
+  display:flex; gap:34px;
+  font-family:'Space Mono', monospace;
+}
+.hero-stats .stat-num{
+  font-size:1.7rem; color:var(--cream); display:block; font-weight:700;
+}
+.hero-stats .stat-label{
+  font-size:0.72rem; color:var(--cream-dim); text-transform:uppercase; letter-spacing:0.07em;
+}
+
+.hero-visual{
+  position:relative;
+  border-radius:4px;
+  overflow:hidden;
+  aspect-ratio:4/5;
+  background:#0d0a08;
+}
+.hero-visual img{
+  width:100%; height:100%; object-fit:cover;
+  filter:saturate(1.08) contrast(1.04);
+}
+.hero-visual::after{
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(160deg, rgba(200,73,47,0.22), transparent 55%);
+}
+.hero-tag{
+  position:absolute; bottom:18px; left:18px; right:18px;
+  background:rgba(19,13,10,0.82);
+  backdrop-filter:blur(6px);
+  border:1px solid var(--line);
+  border-radius:3px;
+  padding:14px 18px;
+  font-family:'Space Mono', monospace;
+  font-size:0.78rem;
+  display:flex; justify-content:space-between; align-items:center;
+  z-index:3;
+}
+.rating-pill{
+  display:flex; align-items:center; gap:6px;
+  color:var(--turmeric);
+}
+
+/* ============ SECTION HEADERS ============ */
+.section{
+  padding:120px 0;
+  position:relative;
+}
+.section-head{
+  margin-bottom:64px;
+  max-width:640px;
+}
+.section-head .eyebrow{margin-bottom:18px;}
+.section-head h2{
+  font-size:clamp(2.2rem, 4vw, 3.2rem);
+  line-height:1.05;
+}
+.section-head p{
+  color:var(--cream-dim);
+  margin-top:18px;
+  font-size:1.05rem;
+}
+.divider{
+  border:none; height:1px;
+  background:linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent);
+}
+
+/* ============ ABOUT ============ */
+.about{background:var(--char-deep);}
+.about-grid{
+  display:grid;
+  grid-template-columns:0.9fr 1.1fr;
+  gap:64px;
+  align-items:center;
+}
+.about-visual{
+  position:relative;
+  aspect-ratio:1/1.05;
+  border-radius:4px;
+  overflow:hidden;
+}
+.about-visual img{width:100%; height:100%; object-fit:cover;}
+.about-copy p{
+  color:var(--cream-dim);
+  font-size:1.05rem;
+  margin-bottom:20px;
+}
+.about-copy p.lead-quote{
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-size:1.5rem;
+  color:var(--cream);
+  line-height:1.4;
+  margin-bottom:28px;
+  font-weight:500;
+}
+.about-feats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+  margin-top:36px;
+}
+.feat{
+  border-top:1px solid var(--line);
+  padding-top:16px;
+}
+.feat .feat-num{
+  font-family:'Space Mono', monospace;
+  color:var(--chili-bright);
+  font-size:0.8rem;
+  display:block;
+  margin-bottom:8px;
+}
+.feat h4{font-size:1.05rem; margin-bottom:6px;}
+.feat p{font-size:0.92rem; color:var(--cream-dim); margin:0;}
+
+/* ============ MENU ============ */
+.menu-section{background:var(--char);}
+.heat-key{
+  display:flex; gap:28px; flex-wrap:wrap;
+  font-family:'Space Mono', monospace;
+  font-size:0.78rem;
+  color:var(--cream-dim);
+  margin-bottom:48px;
+  padding:18px 22px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:rgba(243,232,216,0.02);
+}
+.heat-key span{display:flex; align-items:center; gap:8px;}
+.chili-icon{
+  display:inline-flex;
+  width:11px; height:11px;
+  position:relative;
+}
+.chili-icon svg{width:100%; height:100%;}
+
+.menu-tabs{
+  display:flex; gap:8px; flex-wrap:wrap;
+  margin-bottom:48px;
+}
+.menu-tab{
+  font-family:'Space Mono', monospace;
+  font-size:0.8rem;
+  padding:9px 16px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  cursor:pointer;
+  color:var(--cream-dim);
+  background:transparent;
+  transition:all 0.2s ease;
+}
+.menu-tab:hover{border-color:var(--cream-dim); color:var(--cream);}
+.menu-tab.active{
+  background:var(--chili);
+  border-color:var(--chili);
+  color:var(--cream);
+}
+
+.menu-grid{
+  display:none;
+  grid-template-columns:repeat(3, 1fr);
+  gap:28px;
+}
+.menu-grid.active{display:grid;}
+@media (max-width:980px){
+  .menu-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:620px){
+  .menu-grid{grid-template-columns:1fr;}
+}
+
+.menu-item{
+  display:flex;
+  flex-direction:column;
+  border:1px solid var(--line);
+  border-radius:6px;
+  overflow:hidden;
+  background:rgba(243,232,216,0.02);
+  transition:border-color 0.25s ease, transform 0.25s ease;
+}
+.menu-item:hover{
+  border-color:rgba(243,232,216,0.3);
+  transform:translateY(-3px);
+}
+.menu-item-photo{
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:#0d0a08;
+}
+.menu-item-photo img{
+  width:100%; height:100%; object-fit:cover;
+  filter:saturate(1.08) contrast(1.03);
+  transition:transform 0.5s ease;
+}
+.menu-item:hover .menu-item-photo img{transform:scale(1.06);}
+.menu-item-photo .menu-price{
+  position:absolute;
+  bottom:10px; right:10px;
+  background:rgba(19,13,10,0.85);
+  backdrop-filter:blur(4px);
+  padding:6px 12px;
+  border-radius:30px;
+  font-family:'Space Mono', monospace;
+  font-size:0.92rem;
+  font-weight:700;
+  line-height:1.2;
+}
+.menu-item-photo .menu-price .strike{
+  display:block;
+  font-size:0.62rem;
+  font-weight:400;
+  color:var(--cream-dim);
+  text-decoration:line-through;
+  text-align:right;
+}
+.menu-item-photo .heat-overlay{
+  position:absolute;
+  top:10px; left:10px;
+  display:flex;
+  gap:3px;
+  background:rgba(19,13,10,0.7);
+  backdrop-filter:blur(4px);
+  padding:5px 8px;
+  border-radius:30px;
+}
+.menu-item-photo .heat-overlay .chili-icon{width:10px; height:10px;}
+.menu-item-body{
+  padding:18px 20px 20px;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.menu-item-text h4{
+  font-size:1.05rem;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+}
+.menu-item-text p{
+  font-size:0.86rem;
+  color:var(--cream-dim);
+}
+.menu-item .badge{
+  font-family:'Space Mono', monospace;
+  font-size:0.6rem;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  color:var(--turmeric);
+  border:1px solid rgba(217,167,67,0.4);
+  border-radius:20px;
+  padding:2px 8px;
+}
+.menu-note{
+  margin-top:40px;
+  font-size:0.88rem;
+  color:var(--cream-dim);
+  font-family:'Space Mono', monospace;
+}
+
+/* ============ GALLERY ============ */
+.gallery-section{background:var(--char-deep);}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  grid-template-rows:repeat(2, 220px);
+  gap:14px;
+}
+.gallery-grid img{
+  width:100%; height:100%; object-fit:cover;
+  border-radius:3px;
+  transition:transform 0.5s ease, filter 0.5s ease;
+  filter:saturate(1.05);
+}
+.gallery-grid a{overflow:hidden; border-radius:3px; display:block;}
+.gallery-grid a:hover img{transform:scale(1.06);}
+.gallery-grid a:nth-child(1){grid-column:1/3; grid-row:1/3;}
+.gallery-grid a:nth-child(2){grid-column:3/4;}
+.gallery-grid a:nth-child(3){grid-column:4/5;}
+.gallery-grid a:nth-child(4){grid-column:3/5;}
+@media (max-width:760px){
+  .gallery-grid{grid-template-columns:1fr 1fr; grid-template-rows:repeat(3, 160px);}
+  .gallery-grid a:nth-child(1){grid-column:1/3; grid-row:1/2;}
+  .gallery-grid a:nth-child(2){grid-column:1/2; grid-row:2/3;}
+  .gallery-grid a:nth-child(3){grid-column:2/3; grid-row:2/3;}
+  .gallery-grid a:nth-child(4){grid-column:1/3; grid-row:3/4;}
+}
+
+/* ============ REVIEWS ============ */
+.reviews-section{background:var(--char);}
+.review-summary{
+  display:flex; gap:48px; flex-wrap:wrap;
+  margin-bottom:56px;
+  padding-bottom:48px;
+  border-bottom:1px solid var(--line);
+}
+.rev-source{font-family:'Space Mono', monospace;}
+.rev-source .src-name{
+  font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--cream-dim); display:block; margin-bottom:8px;
+}
+.rev-source .src-score{font-size:2.1rem; font-weight:700; color:var(--cream);}
+.rev-source .src-score small{font-size:1rem; color:var(--cream-dim); font-weight:400;}
+.rev-source .src-count{font-size:0.82rem; color:var(--cream-dim);}
+
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:24px;
+}
+@media (max-width:900px){.reviews-grid{grid-template-columns:1fr;}}
+.review-card{
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:28px;
+  background:rgba(243,232,216,0.02);
+}
+.review-card .stars{color:var(--turmeric); font-size:0.85rem; margin-bottom:14px; letter-spacing:2px;}
+.review-card p{font-size:0.95rem; color:var(--cream-dim); margin-bottom:18px; font-style:italic;}
+.review-card .who{
+  font-family:'Space Mono', monospace;
+  font-size:0.78rem;
+  color:var(--cream);
+  display:flex; justify-content:space-between;
+  border-top:1px solid var(--line);
+  padding-top:14px;
+}
+.review-card .who span{color:var(--cream-dim);}
+
+/* ============ VISIT / MAP ============ */
+.visit-section{background:var(--char-deep);}
+.visit-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:64px;
+}
+@media (max-width:900px){.visit-grid{grid-template-columns:1fr;}}
+.info-block{
+  margin-bottom:32px;
+}
+.info-block .eyebrow{margin-bottom:10px;}
+.info-block h3{font-size:1.3rem; margin-bottom:10px;}
+.info-block p, .info-block a{font-size:1rem; color:var(--cream-dim);}
+.info-block a.linklike{color:var(--chili-bright); transition:color 0.2s;}
+.info-block a.linklike:hover{color:var(--cream);}
+.hours-table{
+  font-family:'Space Mono', monospace;
+  font-size:0.9rem;
+  width:100%;
+}
+.hours-table tr{border-bottom:1px solid var(--line);}
+.hours-table td{padding:10px 0; color:var(--cream-dim);}
+.hours-table td:last-child{text-align:right; color:var(--cream);}
+.hours-table tr.today td{color:var(--turmeric);}
+
+.map-embed{
+  width:100%; height:100%; min-height:420px;
+  border-radius:4px;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.map-embed iframe{width:100%; height:100%; border:0; min-height:420px; filter:grayscale(0.3) contrast(1.1);}
+
+/* ============ CTA STRIP ============ */
+.cta-strip{
+  background:var(--chili);
+  padding:64px 0;
+  text-align:center;
+}
+.cta-strip h2{
+  font-size:clamp(1.8rem, 3.5vw, 2.6rem);
+  color:var(--cream);
+  margin-bottom:24px;
+}
+.cta-strip .hero-ctas{justify-content:center;}
+.cta-strip .btn-ghost{border-color:rgba(243,232,216,0.45); color:var(--cream);}
+.cta-strip .btn-ghost:hover{background:rgba(243,232,216,0.12);}
+.cta-strip .btn-primary{background:var(--char); color:var(--cream);}
+.cta-strip .btn-primary:hover{background:var(--char-deep);}
+
+/* ============ FOOTER ============ */
+footer{
+  background:var(--char-deep);
+  padding:64px 0 32px;
+  border-top:1px solid var(--line);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:48px;
+  margin-bottom:48px;
+}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr;}}
+.footer-grid h4{
+  font-family:'Space Mono', monospace;
+  font-size:0.78rem;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--cream-dim);
+  margin-bottom:18px;
+  font-weight:400;
+}
+.footer-grid ul{list-style:none;}
+.footer-grid li{margin-bottom:10px; font-size:0.92rem;}
+.footer-grid a:hover{color:var(--chili-bright);}
+.footer-bottom{
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+  font-size:0.8rem;
+  color:var(--cream-dim);
+  font-family:'Space Mono', monospace;
+}
+
+/* ============ REVEAL ANIM ============ */
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* ============ RESPONSIVE NAV ============ */
+@media (max-width:860px){
+  nav ul{
+    position:fixed; top:73px; left:0; right:0;
+    flex-direction:column;
+    background:var(--char-deep);
+    padding:28px;
+    gap:20px;
+    border-bottom:1px solid var(--line);
+    transform:translateY(-110%);
+    transition:transform 0.3s ease;
+  }
+  nav ul.open{transform:translateY(0);}
+  .menu-toggle{display:flex;}
+  .nav-cta{display:none;}
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{aspect-ratio:4/3; order:-1;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-feats{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:480px){
+  .wrap{padding:0 18px;}
+  .hero-stats{gap:22px;}
+  .section{padding:80px 0;}
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="logo">Cafe <span class="accent">Picantè</span></a>
+    <nav>
+      <ul id="navList">
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a href="https://www.foodpanda.pk/restaurant/gppl/cafe-picante" target="_blank" rel="noopener" class="nav-cta">Order Online</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="scorch s1" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+    <path d="M250 20 C 320 40, 470 110, 460 230 C 450 350, 330 480, 230 460 C 130 440, 30 330, 50 220 C 70 110, 180 0, 250 20 Z" fill="#c8492f" opacity="0.16"/>
+  </svg>
+  <svg class="scorch s2" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="180" fill="#d9a743" opacity="0.10"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Latifabad · Hyderabad, Sindh</div>
+      <h1>Taste the<br><em>spice</em> of<br>Hyderabad.</h1>
+      <p class="lede">Continental classics, desi heat, and a Chinese-Mexican fusion menu — served in a cozy wood-and-coffee café that's been the city's go-to hangout since day one.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary">View Full Menu</a>
+        <a href="https://www.foodpanda.pk/restaurant/gppl/cafe-picante" target="_blank" rel="noopener" class="btn btn-ghost">Order Delivery</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-num">4.7★</span><span class="stat-label">foodpanda · 1,000+</span></div>
+        <div><span class="stat-num">29.6K</span><span class="stat-label">Facebook followers</span></div>
+        <div><span class="stat-num">Rs 1–2K</span><span class="stat-label">per person</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=1000&auto=format&fit=crop" alt="Sizzling steak plate at Cafe Picantè" loading="eager">
+      <div class="hero-tag">
+        <span>Beside Dawood Super Market</span>
+        <span class="rating-pill">★ 4.7</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=900&auto=format&fit=crop" alt="Warm wood-interior café seating at Cafe Picantè" loading="lazy">
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">Our Story</div>
+      <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem); margin-bottom:24px;">An area that feels like home.</h2>
+      <p class="lead-quote">"Specially designed with love and warmth to cater to your all requirements" — whether you're chilling with friends or hosting a family dinner.</p>
+      <p>Cafe Picantè brings a fusion of continental and desi flavors to Hyderabad. From spicy grilled wraps and creamy pastas to signature smash burgers and Chinese stir-fry, every dish carries a touch of "picante" flair — rustic wood interiors, a cozy coffee bar, and upbeat music make it the spot for study sessions, dates, and laid-back evenings alike.</p>
+      <div class="about-feats">
+        <div class="feat reveal">
+          <span class="feat-num">Mood</span>
+          <h4>Cozy, never loud</h4>
+          <p>Thoughtful seating and decor that guests consistently call out as the highlight of the visit.</p>
+        </div>
+        <div class="feat reveal">
+          <span class="feat-num">Kitchen</span>
+          <h4>Three cuisines, one menu</h4>
+          <p>Continental, Chinese, and Mexican-inspired dishes — built around our signature hotpot and steaks.</p>
+        </div>
+        <div class="feat reveal">
+          <span class="feat-num">Service</span>
+          <h4>Genuinely attentive</h4>
+          <p>Guests repeatedly rate the staff and service "top-notch" across reviews.</p>
+        </div>
+        <div class="feat reveal">
+          <span class="feat-num">Occasion</span>
+          <h4>For every table</h4>
+          <p>Friend hangouts, iftar platters, birthdays, and family dinners — all in one room.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Menu</div>
+      <h2>Picked your poison?</h2>
+      <p>Every dish, real prices, rated for heat. Spice levels below reflect what regulars actually tell us — read before you order the hotpot.</p>
+    </div>
+
+    <div class="heat-key reveal">
+      <span>
+        <span class="chili-icon">
+          <svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg>
+        </span> Mild
+      </span>
+      <span>
+        <span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span> Medium
+      </span>
+      <span>
+        <span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span> "Clears your sinuses" — actual reviewer
+      </span>
+    </div>
+
+    <div class="menu-tabs" id="menuTabs">
+      <button class="menu-tab active" data-tab="popular">Popular</button>
+      <button class="menu-tab" data-tab="starters">Starters</button>
+      <button class="menu-tab" data-tab="pasta">Pasta</button>
+      <button class="menu-tab" data-tab="burgers">Burgers</button>
+      <button class="menu-tab" data-tab="steaks">Steaks &amp; Entrées</button>
+      <button class="menu-tab" data-tab="chinese">Chinese</button>
+      <button class="menu-tab" data-tab="pizza">Pizza</button>
+      <button class="menu-tab" data-tab="drinks">Coffee &amp; Shakes</button>
+      <button class="menu-tab" data-tab="dessert">Dessert</button>
+    </div>
+
+    <!-- POPULAR -->
+    <div class="menu-grid active" data-panel="popular">
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?q=80&w=800&auto=format&fit=crop" alt="Chicken Alfredo" loading="lazy">
+          
+          <div class="menu-price">Rs 987<span class="strike">Rs 1,645</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Alfredo <span class="badge">Bestseller</span></h4>
+            <p>Fettuccine in creamy alfredo, grilled chicken breast, parmesan, garlic bread.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1567234669003-dce7a7a88821?q=80&w=800&auto=format&fit=crop" alt="Picante Club Sandwich" loading="lazy">
+          
+          <div class="menu-price">Rs 837<span class="strike">Rs 1,395</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Picante Club Sandwich</h4>
+            <p>Chicken, cheese, tomato, egg and lettuce, served with french fries.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?q=80&w=800&auto=format&fit=crop" alt="Chicken Lasagna" loading="lazy">
+          
+          <div class="menu-price">Rs 837<span class="strike">Rs 1,395</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Lasagna</h4>
+            <p>Generous portion with parmesan cheese and garlic bread.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1617093727343-374698b1b08d?q=80&w=800&auto=format&fit=crop" alt="Chicken Manchurian" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 825<span class="strike">Rs 1,375</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Manchurian</h4>
+            <p>Sweet and savory tossed chicken, served with vegetable fried rice.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1612927601601-6638404737ce?q=80&w=800&auto=format&fit=crop" alt="Chicken Chowmein" loading="lazy">
+          
+          <div class="menu-price">Rs 747<span class="strike">Rs 1,245</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Chowmein</h4>
+            <p>Meat and vegetables tossed through fried noodles.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=800&auto=format&fit=crop" alt="Spicy Moroccan Pasta" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 987<span class="strike">Rs 1,645</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Spicy Moroccan Pasta</h4>
+            <p>Fettuccine tossed in spicy Moroccan sauce, garlic bread.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STARTERS -->
+    <div class="menu-grid" data-panel="starters">
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1548340748-6d2b7d7da280?q=80&w=800&auto=format&fit=crop" alt="Mac n Cheese Balls" loading="lazy">
+          
+          <div class="menu-price">Rs 747<span class="strike">Rs 1,245</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Mac n Cheese Balls</h4>
+            <p>Crispy fried, served with marinara sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1582169296194-e4d644c48063?q=80&w=800&auto=format&fit=crop" alt="Supreme Nachos" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 690<span class="strike">Rs 1,150</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Supreme Nachos</h4>
+            <p>Chicken, olives, jalapeño, sour cream and salsa.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?q=80&w=800&auto=format&fit=crop" alt="Spicy Wings" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 690<span class="strike">Rs 1,150</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Spicy Wings</h4>
+            <p>Chili sauce, served with house-made dip.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1531749668029-2db88e4276c7?q=80&w=800&auto=format&fit=crop" alt="Cheezy Pull Sticks" loading="lazy">
+          
+          <div class="menu-price">Rs 714<span class="strike">Rs 1,190</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Cheezy Pull Sticks</h4>
+            <p>Breaded mozzarella sticks, mustard sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=800&auto=format&fit=crop" alt="Stuffed Chicken Strips" loading="lazy">
+          
+          <div class="menu-price">Rs 747<span class="strike">Rs 1,245</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Stuffed Chicken Strips</h4>
+            <p>Cheese-filled chicken breast, honey mustard sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop" alt="Chilli Popper" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 687<span class="strike">Rs 1,145</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chilli Popper</h4>
+            <p>Breadcrumb-coated, cheese stuffing.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?q=80&w=800&auto=format&fit=crop" alt="Dynamite Chicken" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 747<span class="strike">Rs 1,245</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Dynamite Chicken</h4>
+            <p>Fried chicken on lettuce, tossed in dynamite sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1625943555017-eb6b2b6c1b8a?q=80&w=800&auto=format&fit=crop" alt="Dynamite Prawn" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 1,140<span class="strike">Rs 1,900</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Dynamite Prawn</h4>
+            <p>Fried prawns tossed in spicy dynamite sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?q=80&w=800&auto=format&fit=crop" alt="Mexican Tacos" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 687<span class="strike">Rs 1,145</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Mexican Tacos</h4>
+            <p>Chicken and iceberg, salsa and sour cream.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?q=80&w=800&auto=format&fit=crop" alt="Korean Fried Wings" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 690<span class="strike">Rs 1,150</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Korean Fried Wings</h4>
+            <p>Fried wings topped with Korean sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1618040996337-56904b7850b9?q=80&w=800&auto=format&fit=crop" alt="Chicken Quesadilla" loading="lazy">
+          
+          <div class="menu-price">Rs 747<span class="strike">Rs 1,245</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Quesadilla</h4>
+            <p>Onion, capsicum, cheese and chicken, salsa &amp; sour cream.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1579208030886-b937da0925dc?q=80&w=800&auto=format&fit=crop" alt="Fish &amp; Chips" loading="lazy">
+          
+          <div class="menu-price">Rs 1,020<span class="strike">Rs 1,700</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Fish &amp; Chips</h4>
+            <p>Crispy golden fillet, fries, tartar sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=800&auto=format&fit=crop" alt="Plain Fries" loading="lazy">
+          
+          <div class="menu-price">Rs 360<span class="strike">Rs 600</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Plain Fries</h4>
+            <p>Classic french fries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASTA -->
+    <div class="menu-grid" data-panel="pasta">
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?q=80&w=800&auto=format&fit=crop" alt="Pasta Parmigiano" loading="lazy">
+          
+          <div class="menu-price">Rs 837<span class="strike">Rs 1,395</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Pasta Parmigiano</h4>
+            <p>Penne in creamy cheesy sauce, topped with fried chicken.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1633436375153-d7045cb93e38?q=80&w=800&auto=format&fit=crop" alt="Prawn Linguini" loading="lazy">
+          
+          <div class="menu-price">Rs 1,047<span class="strike">Rs 1,745</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Prawn Linguini</h4>
+            <p>Lemon-garlic-butter, fresh herbs, grilled prawns.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?q=80&w=800&auto=format&fit=crop" alt="Cajun Pasta" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 927<span class="strike">Rs 1,545</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Cajun Pasta</h4>
+            <p>Fusilli tossed in Cajun sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1572441713132-51c75654db73?q=80&w=800&auto=format&fit=crop" alt="Penne Arrabbiata" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 837<span class="strike">Rs 1,395</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Penne Arrabbiata</h4>
+            <p>Spicy marinara, grilled chicken, black olives, parmesan.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?q=80&w=800&auto=format&fit=crop" alt="Mac &amp; Cheese" loading="lazy">
+          
+          <div class="menu-price">Rs 747<span class="strike">Rs 1,245</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Mac &amp; Cheese</h4>
+            <p>Elbow macaroni layered with cheese, garlic bread.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=800&auto=format&fit=crop" alt="Penne Rustica" loading="lazy">
+          
+          <div class="menu-price">Rs 927<span class="strike">Rs 1,545</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Penne Rustica</h4>
+            <p>Creamy cheesy sauce, garlic bread.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BURGERS -->
+    <div class="menu-grid" data-panel="burgers">
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop" alt="Umami Mushroom Beef" loading="lazy">
+          
+          <div class="menu-price">Rs 825<span class="strike">Rs 1,375</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Umami Mushroom Beef</h4>
+            <p>Two smash patties, umami mushroom sauce, fries.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?q=80&w=800&auto=format&fit=crop" alt="Hickory BBQ Beef" loading="lazy">
+          
+          <div class="menu-price">Rs 825<span class="strike">Rs 1,375</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Hickory BBQ Beef</h4>
+            <p>Two smash patties, signature BBQ sauce, beef pepperoni, onion rings.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=800&auto=format&fit=crop" alt="OG Smash Burger" loading="lazy">
+          
+          <div class="menu-price">Rs 765<span class="strike">Rs 1,275</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>OG Smash Burger</h4>
+            <p>Two smash patties on pickle with cheese, fries.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1610614819513-58e34989848b?q=80&w=800&auto=format&fit=crop" alt="American Lava Burger" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 777<span class="strike">Rs 1,295</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>American Lava Burger</h4>
+            <p>Cheese-stuffed patty, grilled onion, fries.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?q=80&w=800&auto=format&fit=crop" alt="Crunch Burger" loading="lazy">
+          
+          <div class="menu-price">Rs 717<span class="strike">Rs 1,195</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Crunch Burger</h4>
+            <p>Fried chicken fillet, pickles, honey mustard, fries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEAKS & ENTREES -->
+    <div class="menu-grid" data-panel="steaks">
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=800&auto=format&fit=crop" alt="Beef Steak" loading="lazy">
+          
+          <div class="menu-price">From 1,347<span class="strike">Rs 2,245</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Beef Steak</h4>
+            <p>Grilled fillet, choice of sauce, sautéed vegetables, vegetable rice.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?q=80&w=800&auto=format&fit=crop" alt="Chicken Steak" loading="lazy">
+          
+          <div class="menu-price">From 1,137<span class="strike">Rs 1,895</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Steak</h4>
+            <p>Grilled fillet, choice of sauce, vegetable rice.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?q=80&w=800&auto=format&fit=crop" alt="Cordon Bleu" loading="lazy">
+          
+          <div class="menu-price">Rs 1,137<span class="strike">Rs 1,895</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Cordon Bleu</h4>
+            <p>Cheese and vegetable-stuffed fried chicken, creamy sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1632778149955-e80d8d943327?q=80&w=800&auto=format&fit=crop" alt="Combo Kiev" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 1,167<span class="strike">Rs 1,945</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Combo Kiev</h4>
+            <p>Spinach-stuffed fried chicken, mushroom-Moroccan sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?q=80&w=800&auto=format&fit=crop" alt="Sizzling Fajita Chicken" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 1,137<span class="strike">Rs 1,895</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Sizzling Fajita Chicken</h4>
+            <p>Sautéed onion &amp; capsicum, tortilla bread, salsa, sour cream.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?q=80&w=800&auto=format&fit=crop" alt="Pesto Chicken" loading="lazy">
+          
+          <div class="menu-price">Rs 1,137<span class="strike">Rs 1,895</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Pesto Chicken</h4>
+            <p>Special pesto sauce, sautéed veggies.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1610057099431-d73a1c9d8aee?q=80&w=800&auto=format&fit=crop" alt="Tandoori Skewers" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 1,077<span class="strike">Rs 1,795</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Tandoori Skewers</h4>
+            <p>Tandoori-flavoured skewers, sautéed vegetables, vegetable rice.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?q=80&w=800&auto=format&fit=crop" alt="Lemon Butter Chicken" loading="lazy">
+          
+          <div class="menu-price">Rs 1,137<span class="strike">Rs 1,895</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Lemon Butter Chicken</h4>
+            <p>Grilled chicken, lemon butter sauce, sautéed veg.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHINESE -->
+    <div class="menu-grid" data-panel="chinese">
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?q=80&w=800&auto=format&fit=crop" alt="Chicken Chilli Dry" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 897<span class="strike">Rs 1,495</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Chilli Dry</h4>
+            <p>Julienned chicken, ginger, capsicum, green chilli, onion.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1625944230945-1b7dd3b949ab?q=80&w=800&auto=format&fit=crop" alt="Beef Chilli Dry" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 1,047<span class="strike">Rs 1,745</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Beef Chilli Dry</h4>
+            <p>Julienned beef, ginger, capsicum, green chilli, onion.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1617093727343-374698b1b08d?q=80&w=800&auto=format&fit=crop" alt="Chicken Chilli Gravy" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">Rs 825<span class="strike">Rs 1,375</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Chilli Gravy</h4>
+            <p>Cubed chicken in white gravy, vegetables, vegetable rice.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=800&auto=format&fit=crop" alt="Chicken Shashlik" loading="lazy">
+          
+          <div class="menu-price">Rs 825<span class="strike">Rs 1,375</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Shashlik</h4>
+            <p>Sweet-savory chicken with capsicum, onion, tomato, fried rice.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=800&auto=format&fit=crop" alt="Chicken Fried Rice" loading="lazy">
+          
+          <div class="menu-price">Rs 387<span class="strike">Rs 645</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Fried Rice</h4>
+            <p>Stir-fried with chicken, vegetables and soy sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=800&auto=format&fit=crop" alt="Vegetable Fried Rice" loading="lazy">
+          
+          <div class="menu-price">Rs 267<span class="strike">Rs 445</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Vegetable Fried Rice</h4>
+            <p>Assorted vegetables, soy sauce, aromatic seasonings.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIZZA -->
+    <div class="menu-grid" data-panel="pizza">
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=800&auto=format&fit=crop" alt="Picante Fire" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">From 1,125<span class="strike">Rs 1,875</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Picante Fire</h4>
+            <p>Chicken, jalapeño, capsicum, onion, special spicy sauce.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1571066811602-716837d681de?q=80&w=800&auto=format&fit=crop" alt="Tikka" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">From 1,125<span class="strike">Rs 1,875</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Tikka</h4>
+            <p>Tikka-flavoured chicken and onion.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?q=80&w=800&auto=format&fit=crop" alt="Fajita" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">From 1,125<span class="strike">Rs 1,875</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Fajita</h4>
+            <p>Fajita chicken, capsicum, onion.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800&auto=format&fit=crop" alt="Chicken Seekh Kabab" loading="lazy">
+          <div class="heat-overlay"><span class="chili-icon"><svg viewBox="0 0 24 24"><path fill="#c8492f" d="M12 2c-1 2-3 3-3 6 0 3 2 5 3 14 1-9 3-11 3-14 0-3-2-4-3-6z"/></svg></span></div>
+          <div class="menu-price">From 1,125<span class="strike">Rs 1,875</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Chicken Seekh Kabab</h4>
+            <p>Topped with seekh kabab.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1511689660979-10d2b1aada49?q=80&w=800&auto=format&fit=crop" alt="Veggie Lover" loading="lazy">
+          
+          <div class="menu-price">From 1,125<span class="strike">Rs 1,875</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Veggie Lover</h4>
+            <p>Marinara, cheese, mushroom, olives and all veggies.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1593560708920-61b98ae243b6?q=80&w=800&auto=format&fit=crop" alt="Super Supreme" loading="lazy">
+          
+          <div class="menu-price">From 1,125<span class="strike">Rs 1,875</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Super Supreme</h4>
+            <p>All the toppings, finished with ranch sauce.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRINKS -->
+    <div class="menu-grid" data-panel="drinks">
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1561882468-9110e03e0f78?q=80&w=800&auto=format&fit=crop" alt="Hot Latte" loading="lazy">
+          
+          <div class="menu-price">From 327<span class="strike">Rs 545</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Hot Latte</h4>
+            <p>Espresso and steamed milk, topped with foam.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1572286258217-215cf8e667c1?q=80&w=800&auto=format&fit=crop" alt="Hot Mocha" loading="lazy">
+          
+          <div class="menu-price">Rs 357<span class="strike">Rs 595</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Hot Mocha</h4>
+            <p>Rich chocolate blended with coffee.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?q=80&w=800&auto=format&fit=crop" alt="Hot Chocolate" loading="lazy">
+          
+          <div class="menu-price">Rs 417<span class="strike">Rs 695</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Hot Chocolate</h4>
+            <p>Melted chocolate, milk and sugar, whipped cream.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=800&auto=format&fit=crop" alt="Latte on the Rock" loading="lazy">
+          
+          <div class="menu-price">From 387<span class="strike">Rs 645</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Latte on the Rock</h4>
+            <p>Iced coffee, creamy and refreshing.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?q=80&w=800&auto=format&fit=crop" alt="Choco Shake" loading="lazy">
+          
+          <div class="menu-price">Rs 387<span class="strike">Rs 645</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Choco Shake</h4>
+            <p>Chocolate blended with ice cream.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=800&auto=format&fit=crop" alt="Oreo Shake" loading="lazy">
+          
+          <div class="menu-price">Rs 387<span class="strike">Rs 645</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Oreo Shake</h4>
+            <p>Cookies and cream blend, whipped cream and chocolate drizzle.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?q=80&w=800&auto=format&fit=crop" alt="Lotus Shake" loading="lazy">
+          
+          <div class="menu-price">Rs 417<span class="strike">Rs 695</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Lotus Shake</h4>
+            <p>Blended with lotus seeds for a unique flavour.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=800&auto=format&fit=crop" alt="Peach Iced Tea" loading="lazy">
+          
+          <div class="menu-price">Rs 297<span class="strike">Rs 495</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Peach Iced Tea</h4>
+            <p>Brewed tea, sweetened with peach, served chilled.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESSERT -->
+    <div class="menu-grid" data-panel="dessert">
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1562376552733-2dcc738c2999?q=80&w=800&auto=format&fit=crop" alt="Cookie N Crème Waffle" loading="lazy">
+          
+          <div class="menu-price">Rs 327<span class="strike">Rs 545</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Cookie N Crème Waffle <span class="badge">Fan favourite</span></h4>
+            <p>Crispy waffle, cookie-flavoured ice cream, chocolate drizzle.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1562777717-dc6984f65a63?q=80&w=800&auto=format&fit=crop" alt="Lotus Crunch Waffle" loading="lazy">
+          
+          <div class="menu-price">Rs 357<span class="strike">Rs 595</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Lotus Crunch Waffle</h4>
+            <p>Lotus spread, caramel, crunchy biscuit pieces.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1598110750624-207050c4f28c?q=80&w=800&auto=format&fit=crop" alt="Nutella Kitkat Waffle" loading="lazy">
+          
+          <div class="menu-price">Rs 357<span class="strike">Rs 595</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Nutella Kitkat Waffle</h4>
+            <p>Creamy Nutella and crunchy Kitkat pieces.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800&auto=format&fit=crop" alt="Brownie" loading="lazy">
+          
+          <div class="menu-price">Rs 357<span class="strike">Rs 595</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Brownie</h4>
+            <p>Rich, fudgy chocolate treat.</p>
+          </div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-photo">
+          <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=800&auto=format&fit=crop" alt="Affogato" loading="lazy">
+          
+          <div class="menu-price">Rs 297<span class="strike">Rs 495</span></div>
+        </div>
+        <div class="menu-item-body">
+          <div class="menu-item-text">
+            <h4>Affogato</h4>
+            <p>A scoop of ice cream, a shot of hot espresso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="menu-note">Prices shown reflect ongoing delivery-platform discounts and may vary slightly from in-café pricing. Full menu available via foodpanda.</p>
+  </div>
+</section>
+
+<section class="section gallery-section" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Inside Picantè</div>
+      <h2>The room, the plates.</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <a href="#"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=900&auto=format&fit=crop" alt="Cozy café seating area" loading="lazy"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=600&auto=format&fit=crop" alt="Smash burger and fries" loading="lazy"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=80&w=600&auto=format&fit=crop" alt="Creamy pasta dish" loading="lazy"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1577106263724-2c8e03bfe9cf?q=80&w=900&auto=format&fit=crop" alt="Coffee bar at the café" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews-section" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">What People Are Saying</div>
+      <h2>Straight from the reviews.</h2>
+      <p>No cherry-picking — this is the actual range of what guests say across platforms.</p>
+    </div>
+
+    <div class="review-summary reveal">
+      <div class="rev-source">
+        <span class="src-name">Google</span>
+        <span class="src-score">3.9<small>/5</small></span>
+        <span class="src-count">230 reviews</span>
+      </div>
+      <div class="rev-source">
+        <span class="src-name">foodpanda</span>
+        <span class="src-score">4.7<small>/5</small></span>
+        <span class="src-count">1,739 reviews</span>
+      </div>
+      <div class="rev-source">
+        <span class="src-name">Facebook</span>
+        <span class="src-score">4.2<small>/5</small></span>
+        <span class="src-count">30 votes · 29.6K followers</span>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The ambience of the cafe is too good. The seating arrangements are really done well and so is the decor. Nothing is too loud."</p>
+        <div class="who">Facebook reviewer <span>Hyderabad</span></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Good food, great ambiance, perfect vibes. Staff was very cooperative, serving size was generous."</p>
+        <div class="who">Facebook reviewer <span>Autobahn Road</span></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★☆</div>
+        <p>"The cookies & cream waffles are my go-to meal! I eat it every day because it's just too good."</p>
+        <div class="who">Aliya <span>foodpanda</span></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Tastes yummiest, the Alfredo was so tasty."</p>
+        <div class="who">Mahi <span>foodpanda</span></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★☆</div>
+        <p>"Steak was fire 🔥 (8/10), service was top-notch (100/10) — but the hotpot is not for the faint of heart."</p>
+        <div class="who">TikTok review <span>@being_risha</span></div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★☆</div>
+        <p>"Chowmein was fresh this time, fried rice is really good. Manchurian has a strong ketchup taste — overall nice."</p>
+        <div class="who">Ambreen <span>foodpanda</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section visit-section" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <div class="section-head reveal" style="margin-bottom:40px;">
+        <div class="eyebrow">Find Us</div>
+        <h2>Come hungry.</h2>
+      </div>
+
+      <div class="info-block reveal">
+        <div class="eyebrow">Address</div>
+        <h3>Latifabad, Hyderabad</h3>
+        <p>Plot A-20, Auto Bahn Road, beside Dawood Super Market, Latifabad Unit 3, Hyderabad, Sindh 71000</p>
+      </div>
+
+      <div class="info-block reveal">
+        <div class="eyebrow">Contact</div>
+        <h3>Call or order ahead</h3>
+        <p><a class="linklike" href="tel:+923110399990">0311 0399990</a></p>
+      </div>
+
+      <div class="info-block reveal">
+        <div class="eyebrow">Hours</div>
+        <table class="hours-table">
+          <tr><td>Monday – Sunday</td><td>12:00 PM – 12:45 AM</td></tr>
+        </table>
+        <p style="margin-top:14px; font-size:0.85rem;">Open daily, including public holidays. Kitchen tends to quiet down by 11 PM.</p>
+      </div>
+
+      <div class="hero-ctas">
+        <a href="https://www.google.com/maps/search/?api=1&query=Cafe+Picante+Hyderabad+Sindh" target="_blank" rel="noopener" class="btn btn-primary">Get Directions</a>
+        <a href="tel:+923110399990" class="btn btn-ghost">Call Now</a>
+      </div>
+    </div>
+
+    <div class="map-embed reveal">
+      <iframe
+        src="https://maps.google.com/maps?q=Cafe%20Picante%2C%20Auto%20Bahn%20Rd%2C%20Latifabad%2C%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Map showing Cafe Picantè location in Latifabad, Hyderabad">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip">
+  <div class="wrap">
+    <h2>Friends, family, or just craving something picante?</h2>
+    <div class="hero-ctas">
+      <a href="https://www.foodpanda.pk/restaurant/gppl/cafe-picante" target="_blank" rel="noopener" class="btn btn-primary">Order on foodpanda</a>
+      <a href="tel:+923110399990" class="btn btn-ghost">Call 0311 0399990</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo">Cafe <span class="accent">Picantè</span></a>
+        <p style="color:var(--cream-dim); margin-top:16px; max-width:320px; font-size:0.92rem;">An area that feels like home — continental, desi, and Chinese-Mexican fusion flavors in Latifabad, Hyderabad.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#menu">Full Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit &amp; Order</h4>
+        <ul>
+          <li><a href="tel:+923110399990">0311 0399990</a></li>
+          <li><a href="https://www.foodpanda.pk/restaurant/gppl/cafe-picante" target="_blank" rel="noopener">Order on foodpanda</a></li>
+          <li><a href="https://www.facebook.com/CafePicanteOfficial/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/cafepicante.co/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cafe Picantè, Hyderabad</span>
+      <span>Plot A-20, Auto Bahn Rd, Latifabad Unit 3</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile nav toggle
+const toggle = document.getElementById('menuToggle');
+const navList = document.getElementById('navList');
+toggle.addEventListener('click', () => {
+  navList.classList.toggle('open');
+  const expanded = navList.classList.contains('open');
+  toggle.setAttribute('aria-expanded', expanded);
+});
+navList.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navList.classList.remove('open')));
+
+// Menu tabs
+const tabs = document.querySelectorAll('.menu-tab');
+const panels = document.querySelectorAll('.menu-grid');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelector(`.menu-grid[data-panel="${tab.dataset.tab}"]`).classList.add('active');
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
